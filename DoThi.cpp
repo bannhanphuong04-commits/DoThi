@@ -1,20 +1,81 @@
-// DoThi.cpp : This file contains the 'main' function. Program execution begins and ends there.
-//
+﻿#include <iostream>
+#include <vector>
+#include <queue>
+#include <string>
+#include <algorithm> // Dùng cho hàm sort
+#include <cstring>   // Dùng cho hàm memset
 
-#include <iostream>
+using namespace std;
 
-int main()
-{
-    std::cout << "Hello World!\n";
+// --- DỮ LIỆU CHUNG ---
+const int MAX = 12; // 11 đỉnh, khai báo 12 để dùng index 1-11
+string cityNames[] = {
+    "", "Ha Noi", "Hai Duong", "Hai Phong", "Hung Yen", "Bac Giang",
+    "Bac Ninh", "Thai Nguyen", "Son Tay", "Hoa Binh", "Phu Ly", "Uong Bi"
+};
+
+// Hàm in tên thành phố cho đẹp
+void printCity(int u) {
+    cout << cityNames[u] << " (" << u << ") -> ";
+}
+int matrixGraph[MAX][MAX];
+bool visitedMatrix[MAX];
+
+void addEdgeMatrix(int u, int v) {
+    matrixGraph[u][v] = 1;
+    matrixGraph[v][u] = 1; // Đồ thị vô hướng
 }
 
-// Run program: Ctrl + F5 or Debug > Start Without Debugging menu
-// Debug program: F5 or Debug > Start Debugging menu
+void BFS_Matrix(int start) {
+    cout << "\n--- BFS SU DUNG MA TRAN KE ---\n";
+    // Reset mảng đánh dấu
+    memset(visitedMatrix, false, sizeof(visitedMatrix));
 
-// Tips for Getting Started: 
-//   1. Use the Solution Explorer window to add/manage files
-//   2. Use the Team Explorer window to connect to source control
-//   3. Use the Output window to see build output and other messages
-//   4. Use the Error List window to view errors
-//   5. Go to Project > Add New Item to create new code files, or Project > Add Existing Item to add existing code files to the project
-//   6. In the future, to open this project again, go to File > Open > Project and select the .sln file
+    queue<int> q;
+    q.push(start);
+    visitedMatrix[start] = true;
+
+    while (!q.empty()) {
+        int u = q.front();
+        q.pop();
+
+        printCity(u);
+
+        // Yêu cầu: Ưu tiên số thứ tự LỚN đến BÉ
+        // Do đó ta duyệt cột từ 11 về 1
+        for (int v = 11; v >= 1; v--) {
+            if (matrixGraph[u][v] == 1 && !visitedMatrix[v]) {
+                visitedMatrix[v] = true;
+                q.push(v);
+            }
+        }
+    }
+    cout << "KET THUC" << endl;
+}
+vector<int> listGraph[MAX];
+bool visitedList[MAX];
+
+void addEdgeList(int u, int v) {
+    listGraph[u].push_back(v);
+    listGraph[v].push_back(u);
+}
+
+
+int main() {
+    
+    vector<pair<int, int>> edges = {
+        {1, 10}, {1, 9}, {1, 8}, {1, 7}, {1, 6}, {1, 2}, 
+        {10, 4}, // Phủ Lý - Hưng Yên
+        {4, 2},  // Hưng Yên - Hải Dương
+        {2, 3},  // Hải Dương - Hải Phòng
+        {6, 5},  // Bắc Ninh - Bắc Giang
+        {6, 11}, // Bắc Ninh - Uông Bí
+        {5, 11}  // Bắc Giang - Uông Bí
+    };
+    for (auto edge : edges) {
+        addEdgeMatrix(edge.first, edge.second);
+        addEdgeList(edge.first, edge.second);
+    }
+    BFS_Matrix(1);
+    return 0;
+}
