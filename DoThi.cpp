@@ -2,19 +2,17 @@
 #include <vector>
 #include <queue>
 #include <string>
-#include <algorithm> // Dùng cho hàm sort
-#include <cstring>   // Dùng cho hàm memset
+#include <algorithm> 
+#include <cstring>  
 
 using namespace std;
-
-// --- DỮ LIỆU CHUNG ---
-const int MAX = 12; // 11 đỉnh, khai báo 12 để dùng index 1-11
+DỮ LIỆU CHUNG ---
+const int MAX = 12; 
 string cityNames[] = {
     "", "Ha Noi", "Hai Duong", "Hai Phong", "Hung Yen", "Bac Giang",
     "Bac Ninh", "Thai Nguyen", "Son Tay", "Hoa Binh", "Phu Ly", "Uong Bi"
 };
 
-// Hàm in tên thành phố cho đẹp
 void printCity(int u) {
     cout << cityNames[u] << " (" << u << ") -> ";
 }
@@ -23,12 +21,11 @@ bool visitedMatrix[MAX];
 
 void addEdgeMatrix(int u, int v) {
     matrixGraph[u][v] = 1;
-    matrixGraph[v][u] = 1; // Đồ thị vô hướng
+    matrixGraph[v][u] = 1; 
 }
 
 void BFS_Matrix(int start) {
-    cout << "\n--- BFS SU DUNG MA TRAN KE ---\n";
-    // Reset mảng đánh dấu
+
     memset(visitedMatrix, false, sizeof(visitedMatrix));
 
     queue<int> q;
@@ -41,8 +38,6 @@ void BFS_Matrix(int start) {
 
         printCity(u);
 
-        // Yêu cầu: Ưu tiên số thứ tự LỚN đến BÉ
-        // Do đó ta duyệt cột từ 11 về 1
         for (int v = 11; v >= 1; v--) {
             if (matrixGraph[u][v] == 1 && !visitedMatrix[v]) {
                 visitedMatrix[v] = true;
